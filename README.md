@@ -3,7 +3,7 @@
 Сервис торговой стратегии для учебной платформы **Teacher Trading Platform** (`https://omsu.7bits.it`). Сервис подключается к защищённому брокеру Kafka (`SASL_SSL` / `SCRAM-SHA-256`), регистрирует аккаунт и стратегию, отправляет периодический `heartbeat`, валидирует поток закрытых свечей `market.candle.closed` и публикует рекомендации `strategy.recommendation.created`. Выполнены лабораторные работы **1–3**: эндпоинт `GET /health`, загрузка `.env`, устойчивое подключение к Kafka с переподключением, регистрация с проверкой `causationId`, валидация свечей и дедупликация по `eventId`, заглушка `HOLD` со всеми полями трассировки, JUnit 5 тесты, Docker multi-stage сборка и GitHub Actions CI.
 
 - **Автор:** Горбунов Денис Сергеевич, группа МПБ-401 (`gorbunov-ds`)
-- **Доска задач (GitHub Project):** TBD *(зеркало задач хранится в [docs/backlog.md](docs/backlog.md))*
+- **Трекер задач (GitHub Issues):** [tomikkooo/strategy-gorbunov/issues](https://github.com/tomikkooo/strategy-gorbunov/issues) *(зеркало в [docs/backlog.md](docs/backlog.md))*
 - **Проектный документ:** [docs/project-description.md](docs/project-description.md)
 
 ## Документация
