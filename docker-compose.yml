@@ -1,0 +1,11 @@
+services:
+  strategy-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: strategy-gorbunov
+    env_file:
+      - .env
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    restart: unless-stopped
