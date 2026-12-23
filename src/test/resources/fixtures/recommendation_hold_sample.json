@@ -1,0 +1,27 @@
+{
+  "eventId": "recommendation-event-example-51",
+  "eventType": "strategy.recommendation.created",
+  "schemaVersion": "1.0",
+  "occurredAt": "2026-10-14T08:00:00.012Z",
+  "correlationId": "run-example-SBER-000051",
+  "causationId": "candle-example-51",
+  "producer": "strategy-gorbunov",
+  "payload": {
+    "recommendationId": "recommendation-example-51",
+    "sourceEventId": "candle-example-51",
+    "runId": "run-example",
+    "secretKey": "EXAMPLE-NOT-A-REAL-KEY",
+    "strategyId": "donchian-breakout-gorbunov",
+    "accountId": "gorbunov-ds",
+    "groupId": "МПБ-401",
+    "instrument": "SBER",
+    "sequenceNumber": 51,
+    "signal": "HOLD",
+    "confidence": 0.0,
+    "suggestedQuantity": 0,
+    "dataQuality": "OK",
+    "reason": "Этап ЛР 3: минимальная сквозная заглушка HOLD (Donchian Breakout в ЛР 4)",
+    "processingTimeMs": 1,
+    "metadata": {}
+  }
+}
