@@ -1,0 +1,15 @@
+.git
+.gitattributes
+.gitignore
+.github
+.idea
+.vscode
+.env
+.env.example
+target
+docs
+*.iml
+README.md
+mvnw.cmd
+mvnwDebug
+mvnwDebug.cmd

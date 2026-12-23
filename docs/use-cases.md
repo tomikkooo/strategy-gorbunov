@@ -4,6 +4,62 @@
 
 ---
 
+## Сквозная диаграмма последовательностей (`UC-01`–`UC-05`)
+
+Диаграмма объединяет весь текущий жизненный цикл сервиса: проверку состояния `/health`, регистрацию с веткой отказа, периодический `heartbeat`, обработку свечи (`HOLD`, невалидное сообщение, дубликат, нарушение порядка) и восстановление после сбоя брокера.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Observer as Студент / Преподаватель
+    participant Platform as Teacher Trading Platform
+    participant Kafka as Брокер Kafka
+    participant Service as strategy-gorbunov
+
+    Note over Observer,Service: UC-01. Проверка состояния сервиса
+    Observer->>Service: GET /health (без авторизации)
+    Service-->>Observer: HTTP 200 JSON (status, service, version, components)
+
+    Note over Platform,Service: UC-02. Регистрация и heartbeat
+    Service->>Kafka: Подписка на account.registration.result и recommendation.result
+    Service->>Kafka: Публикация account.registration.request (secretKey, IDs)
+    Kafka-->>Platform: Запрос регистрации
+    Platform-->>Kafka: account.registration.result
+    Kafka-->>Service: Ответ регистрации (сверка causationId)
+
+    alt Регистрация подтверждена (REGISTERED)
+        loop Каждые 5 секунд
+            Service->>Kafka: account.service.heartbeat (UP, candleTopics, counters)
+            Kafka-->>Platform: Статус сервиса ONLINE
+        end
+    else Регистрация отклонена (REJECTED)
+        Service->>Service: Лог причины без секретов, registration=DOWN, запрет публикаций
+    end
+
+    Note over Platform,Service: UC-03 и UC-04. Обработка закрытой свечи
+    Platform->>Kafka: market.candle.closed (eventId, runId, ticker, seq)
+    Kafka-->>Service: Доставка свечи
+
+    alt Некорректный JSON или ошибка валидации
+        Service->>Service: Лог предупреждения, пропуск без падения, commitSync
+    else Дубликат eventId
+        Service->>Service: Пропуск повторной публикации, commitSync
+    else Новая корректная свеча
+        opt Нарушен порядок sequenceNumber для runId + ticker
+            Service->>Service: dataQuality = DEGRADED
+        end
+        Service->>Kafka: Публикация strategy.recommendation.created (HOLD, confidence=0, qty=0)
+        Service->>Service: Запоминание eventId, обновление счётчиков, commitSync
+    end
+
+    Note over Kafka,Service: UC-05. Сбой брокера и восстановление
+    Kafka--xService: Потеря соединения / тайм-аут
+    Service->>Service: messageBroker=DOWN (/health -> DEGRADED), backoff 2..30 с
+    Service->>Kafka: Переподключение и повторная регистрация без рестарта JVM
+```
+
+---
+
 ## UC-01. Проверка состояния сервиса
 
 - **Цель:** убедиться, что процесс сервиса запущен, и узнать состояние его ключевых компонентов без раскрытия секретов.

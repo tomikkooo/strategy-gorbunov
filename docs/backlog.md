@@ -12,4 +12,4 @@
 | TASK-06 | Документация, SVG-схемы, сценарии и требования | ЛР 1–3 | NFR-06 | Полный комплект доков в Git | Согласованность между `project-description`, `architecture`, `use-cases`, `requirements`, `README` | Done |
 | TASK-07 | Реализация алгоритма Donchian Breakout в памяти | ЛР 4 | — | Сигналы `BUY`/`SELL`/`HOLD` с прогревом | Окно N свечей на `runId + instrument`, `FLATTEN` закрытие, тесты `BUY/SELL/HOLD`/прогрев | Backlog |
 | TASK-08 | Подключение PostgreSQL и Flyway-миграций | ЛР 5 | — | Восстановление состояния после рестарта | Docker Compose с PostgreSQL, транзакционная запись и `UNIQUE(source_event_id)` | Backlog |
-| TASK-09 | Настройка GitHub Actions CI | ЛР 4 | NFR-05 | Автозапуск `./mvnw test` на push/PR | Зелёный workflow в репозитории | Backlog |
+| TASK-09 | Настройка GitHub Actions CI | ЛР 4 | NFR-05 | Автозапуск `./mvnw test` и сборки на push/PR | Workflow `.github/workflows/ci.yml` для ветки `main` | Done |
